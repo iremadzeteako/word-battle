@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Battle — ისწავლე ინგლისური. შეეჯიბრე. გაიმარჯვე.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Noto+Sans+Georgian:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div id="confetti-container"></div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <button class="theme-toggle" id="themeToggle" title="თემის შეცვლა">
+    <span class="theme-icon">🌙</span>
+  </button>
+
+  <div id="screen-auth" class="screen active">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <span class="logo-icon">⚔️</span>
+        <h1 class="logo-title">WORD<span class="accent">BATTLE</span></h1>
+        <p class="logo-slogan">ისწავლე ინგლისური. შეეჯიბრე. გაიმარჯვე.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-tab="login">შესვლა</button>
+        <button class="tab-btn" data-tab="register">რეგისტრაცია</button>
+      </div>
+
+      <div class="auth-form active" id="form-login">
+        <div class="input-group">
+          <label>მომხმარებლის სახელი</label>
+          <input type="text" id="login-username" placeholder="შეიყვანე სახელი" autocomplete="username" />
+        </div>
+        <div class="input-group">
+          <label>პაროლი</label>
+          <input type="password" id="login-password" placeholder="შეიყვანე პაროლი" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary btn-full" id="btn-login">
+          <span>შედი ბრძოლაში</span>
+          <span class="btn-icon">⚔️</span>
+        </button>
+        <p class="auth-hint">ახალი ხარ? <a href="#" class="link" data-switch="register">შექმენი ანგარიში →</a></p>
+      </div>
+
+      <div class="auth-form" id="form-register">
+        <div class="input-group">
+          <label>აირჩიე სახელი</label>
+          <input type="text" id="reg-username" placeholder="საბრძოლო სახელი" autocomplete="username" />
+        </div>
+        <div class="input-group">
+          <label>პაროლი</label>
+          <input type="password" id="reg-password" placeholder="მინ. 4 სიმბოლო" autocomplete="new-password" />
+        </div>
+        <div class="input-group">
+          <label>აირჩიე ავატარი</label>
+          <div class="avatar-picker" id="avatar-picker">
+            <span class="avatar-opt selected" data-avatar="🎮">🎮</span>
+            <span class="avatar-opt" data-avatar="⚔️">⚔️</span>
+            <span class="avatar-opt" data-avatar="🔥">🔥</span>
+            <span class="avatar-opt" data-avatar="🦅">🦅</span>
+            <span class="avatar-opt" data-avatar="🐉">🐉</span>
+            <span class="avatar-opt" data-avatar="🦁">🦁</span>
+            <span class="avatar-opt" data-avatar="💎">💎</span>
+            <span class="avatar-opt" data-avatar="🌟">🌟</span>
+            <span class="avatar-opt" data-avatar="🚀">🚀</span>
+            <span class="avatar-opt" data-avatar="🎯">🎯</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="btn-register">
+          <span>შემოუერთდი ბრძოლას</span>
+          <span class="btn-icon">🚀</span>
+        </button>
+        <p class="auth-hint">უკვე გაქვს ანგარიში? <a href="#" class="link" data-switch="login">შესვლა →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-menu" class="screen">
+    <div class="menu-container">
+      <div class="menu-header">
+        <div class="menu-logo">
+          <span>⚔️</span> WORD<span class="accent">BATTLE</span>
+        </div>
+        <div class="user-badge" id="user-badge">
+          <span id="badge-avatar">🎮</span>
+          <div class="badge-info">
+            <span class="badge-name" id="badge-username">მოთამაშე</span>
+            <span class="badge-level" id="badge-level">დონე 1 · 0 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card card-solo" id="btn-solo">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">სოლო ბრძოლა</div>
+          <div class="card-desc">ივარჯიშე მარტომ, მოხსენი რეკორდი</div>
+        </button>
+        <button class="menu-card card-create" id="btn-create-room">
+          <div class="card-icon">🏰</div>
+          <div class="card-title">ოთახის შექმნა</div>
+          <div class="card-desc">შექმენი მულტიპლეიერ არენა</div>
+        </button>
+        <button class="menu-card card-join" id="btn-join-room">
+          <div class="card-icon">🚪</div>
+          <div class="card-title">ოთახში შესვლა</div>
+          <div class="card-desc">ჩაწერე კოდი და ჩაები ბრძოლაში</div>
+        </button>
+        <button class="menu-card card-leaderboard" id="btn-leaderboard">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">ლიდერბორდი</div>
+          <div class="card-desc">ნახე საუკეთესო მეომრები</div>
+        </button>
+        <button class="menu-card card-profile" id="btn-profile">
+          <div class="card-icon">👤</div>
+          <div class="card-title">პროფილი</div>
+          <div class="card-desc">სტატისტიკა და მიღწევები</div>
+        </button>
+        <button class="menu-card card-logout" id="btn-logout">
+          <div class="card-icon">🚪</div>
+          <div class="card-title">გასვლა</div>
+          <div class="card-desc">დატოვე არენა</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-create-room" class="screen">
+    <div class="modal-container">
+      <button class="btn-back" id="back-from-create">← უკან</button>
+      <h2 class="modal-title">🏰 ოთახის შექმნა</h2>
+
+      <div class="input-group">
+        <label>მოთამაშეების მაქს. რაოდენობა</label>
+        <div class="option-group" id="player-count-opts">
+          <button class="opt-btn selected" data-value="2">2 მოთამაშე</button>
+          <button class="opt-btn" data-value="4">4 მოთამაშე</button>
+          <button class="opt-btn" data-value="6">6 მოთამაშე</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>სირთულე</label>
+        <div class="option-group" id="difficulty-opts">
+          <button class="opt-btn selected" data-value="beginner">🟢 დამწყები</button>
+          <button class="opt-btn" data-value="intermediate">🟡 საშუალო</button>
+          <button class="opt-btn" data-value="advanced">🔴 პროფესიონალი</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="btn-do-create">
+        <span>შექმენი ოთახი</span>
+        <span class="btn-icon">🏰</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="screen-join-room" class="screen">
+    <div class="modal-container">
+      <button class="btn-back" id="back-from-join">← უკან</button>
+      <h2 class="modal-title">🚪 ოთახში შესვლა</h2>
+
+      <div class="input-group">
+        <label>ოთახის კოდი</label>
+        <input type="text" id="join-code-input" placeholder="მაგ. WB-A4X2" maxlength="7" style="text-transform:uppercase;letter-spacing:0.2em;font-size:1.4rem;text-align:center;" />
+      </div>
+
+      <button class="btn btn-primary btn-full" id="btn-do-join">
+        <span>შესვლა ოთახში</span>
+        <span class="btn-icon">⚔️</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="screen-lobby" class="screen">
+    <div class="lobby-container">
+      <button class="btn-back" id="back-from-lobby">← დატოვება</button>
+      <h2 class="modal-title">⚔️ საბრძოლო ლობი</h2>
+
+      <div class="room-code-display">
+        <span class="code-label">ოთახის კოდი</span>
+        <span class="code-value" id="lobby-room-code">WB-0000</span>
+        <button class="btn-copy" id="btn-copy-code" title="კოპირება">📋</button>
+      </div>
+
+      <div class="lobby-info">
+        <span id="lobby-difficulty-badge" class="diff-badge">🟢 დამწყები</span>
+        <span id="lobby-player-count" class="player-count">1/2 მოთამაშე</span>
+      </div>
+
+      <div class="players-grid" id="lobby-players"></div>
+
+      <div class="typing-area" id="typing-area" style="display:none;">
+        <span class="typing-text" id="typing-text"></span>
+      </div>
+
+      <div class="lobby-actions">
+        <button class="btn btn-secondary" id="btn-ready">მზად ვარ ✓</button>
+        <button class="btn btn-primary hidden" id="btn-start-game">ბრძოლის დაწყება ⚔️</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-game" class="screen">
+    <div class="game-container">
+      <div class="game-header">
+        <div class="game-logo">⚔️ WORD BATTLE</div>
+        <div class="question-progress" id="question-progress">კითხვა 1/10</div>
+      </div>
+
+      <div class="game-scores" id="game-scores"></div>
+
+      <div class="timer-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 100 100" class="timer-svg">
+            <circle cx="50" cy="50" r="44" class="timer-track"/>
+            <circle cx="50" cy="50" r="44" class="timer-fill" id="timer-circle"/>
+          </svg>
+          <span class="timer-number" id="timer-number">15</span>
+        </div>
+      </div>
+
+      <div class="question-card" id="question-card">
+        <div class="question-type" id="q-type-badge">თარგმანი</div>
+        <div class="question-text" id="q-text">იტვირთება...</div>
+      </div>
+
+      <div class="answer-area" id="answer-area">
+        <div id="answer-options" class="answer-options hidden"></div>
+        <div id="answer-input-wrap" class="answer-input-wrap">
+          <input type="text" id="answer-input" placeholder="ჩაწერე პასუხი..." autocomplete="off" />
+          <button class="btn btn-primary" id="btn-submit-answer">გაგზავნა ⚡</button>
+        </div>
+      </div>
+
+      <div class="result-banner hidden" id="result-banner">
+        <span class="result-icon" id="result-icon">✓</span>
+        <span class="result-text" id="result-text">სწორია!</span>
+      </div>
+
+      <div class="game-typing hidden" id="game-typing">
+        <span id="game-typing-text">ვინმე ბეჭდავს...</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-gameover" class="screen">
+    <div class="gameover-container">
+      <div class="winner-banner" id="winner-banner">
+        <div class="winner-trophy">🏆</div>
+        <div class="winner-title" id="winner-title">გამარჯვება!</div>
+        <div class="winner-name" id="winner-name">მოთამაშე</div>
+      </div>
+
+      <div class="final-scores" id="final-scores"></div>
+
+      <div class="gameover-actions">
+        <button class="btn btn-primary" id="btn-play-again">თავიდან თამაში 🔄</button>
+        <button class="btn btn-secondary" id="btn-back-menu">მთავარი მენიუ 🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-solo" class="screen">
+    <div class="game-container">
+      <div class="game-header">
+        <div class="game-logo">🎯 სოლო ბრძოლა</div>
+        <div class="question-progress" id="solo-progress">კითხვა 1/15</div>
+      </div>
+
+      <div class="solo-stats-bar">
+        <span class="solo-stat">✅ <span id="solo-correct">0</span></span>
+        <span class="solo-stat">❌ <span id="solo-wrong">0</span></span>
+        <span class="solo-stat">🔥 სერია: <span id="solo-streak">0</span></span>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 100 100" class="timer-svg">
+            <circle cx="50" cy="50" r="44" class="timer-track"/>
+            <circle cx="50" cy="50" r="44" class="timer-fill" id="solo-timer-circle"/>
+          </svg>
+          <span class="timer-number" id="solo-timer-number">15</span>
+        </div>
+      </div>
+
+      <div class="question-card" id="solo-question-card">
+        <div class="question-type" id="solo-q-type-badge">თარგმანი</div>
+        <div class="question-text" id="solo-q-text">აირჩიე სირთულე დასაწყებად</div>
+      </div>
+
+      <div class="solo-difficulty-select" id="solo-difficulty-select">
+        <button class="btn btn-secondary" data-diff="beginner" id="solo-diff-btn">
+          🟢 დამწყები
+        </button>
+        <button class="btn btn-secondary" data-diff="intermediate">
+          🟡 საშუალო
+        </button>
+        <button class="btn btn-secondary" data-diff="advanced">
+          🔴 პროფესიონალი
+        </button>
+      </div>
+
+      <div id="solo-answer-area" class="answer-area hidden">
+        <div id="solo-answer-options" class="answer-options hidden"></div>
+        <div id="solo-answer-input-wrap" class="answer-input-wrap">
+          <input type="text" id="solo-answer-input" placeholder="ჩაწერე პასუხი..." autocomplete="off" />
+          <button class="btn btn-primary" id="solo-btn-submit">გაგზავნა ⚡</button>
+        </div>
+      </div>
+
+      <div class="result-banner hidden" id="solo-result-banner">
+        <span class="result-icon" id="solo-result-icon">✓</span>
+        <span class="result-text" id="solo-result-text">სწორია!</span>
+      </div>
+
+      <button class="btn-back" id="back-from-solo" style="margin-top:1rem;">← მთავარი მენიუ</button>
+    </div>
+  </div>
+
+  <div id="screen-leaderboard" class="screen">
+    <div class="modal-container wide">
+      <button class="btn-back" id="back-from-leaderboard">← უკან</button>
+      <h2 class="modal-title">🏆 ლიდერბორდი</h2>
+      <div class="leaderboard-list" id="leaderboard-list">
+        <div class="loading-spinner">მოთამაშეები იტვირთება...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-profile" class="screen">
+    <div class="modal-container">
+      <button class="btn-back" id="back-from-profile">← უკან</button>
+      <h2 class="modal-title">👤 პროფილი</h2>
+
+      <div class="profile-card">
+        <div class="profile-avatar" id="profile-avatar">🎮</div>
+        <div class="profile-name" id="profile-name">მოთამაშე</div>
+        <div class="profile-level" id="profile-level">დონე 1</div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar" id="xp-bar"></div>
+        </div>
+        <div class="xp-label" id="xp-label">0 XP</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="stat-wins">0</div>
+          <div class="stat-label">მოგება</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎮</div>
+          <div class="stat-value" id="stat-games">0</div>
+          <div class="stat-label">თამაში</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="stat-accuracy">0%</div>
+          <div class="stat-label">სიზუსტე</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value" id="stat-words">0</div>
+          <div class="stat-label">სიტყვები</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="ui.js"></script>
+<script src="socket.js"></script>
+<script src="auth.js"></script>
+<script src="room.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
